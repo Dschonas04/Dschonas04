@@ -51,7 +51,8 @@ jobs:
 
       - name: Einchecken, wenn sich etwas geändert hat
         run: |
-          if git diff --quiet -- karten; then
+          git add karten
+          if git diff --cached --quiet -- karten; then
             echo "Karten unverändert"
             exit 0
           fi
@@ -59,6 +60,5 @@ jobs:
           # Die noreply-Adresse von GitHub, damit keine echte Adresse in der
           # öffentlichen Geschichte steht.
           git config user.email 200050623+Dschonas04@users.noreply.github.com
-          git add karten
           git commit -m "Karten neu gezeichnet"
           git push

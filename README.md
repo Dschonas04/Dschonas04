@@ -112,6 +112,17 @@ solution works.
 
 ---
 
+## Git Wrapped
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="karten/wrapped-dunkel.svg">
+    <img alt="Git Wrapped: my year on GitHub" src="karten/wrapped-hell.svg">
+  </picture>
+</p>
+
+---
+
 ## Numbers
 
 <p align="center">

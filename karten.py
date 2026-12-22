@@ -355,15 +355,133 @@ def tnt_karte(pfad, t):
     open(pfad, "w").write("".join(teile))
 
 
+# ---------------------------------------------------------------------------
+# Git Wrapped: der Jahresrückblick. Ab dem 1. Dezember zeigt er das laufende
+# Jahr, danach bleibt das fertige Jahr bis zum nächsten Dezember stehen.
+# ---------------------------------------------------------------------------
+
+WRAPPED_ABFRAGE = """
+query($login: String!, $von: DateTime!, $bis: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $von, to: $bis) {
+      totalCommitContributions
+      restrictedContributionsCount
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount weekday } }
+      }
+      commitContributionsByRepository(maxRepositories: 100) {
+        contributions { totalCount }
+        repository { name isPrivate primaryLanguage { color } }
+      }
+    }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+      nodes { createdAt }
+    }
+  }
+}
+"""
+
+
+def wrapped_jahr(heute):
+    return heute.year if heute.month == 12 else heute.year - 1
+
+
+def wrapped_karte(daten, jahr, pfad, t):
+    b = daten["contributionsCollection"]
+    l = [x for x in tage(daten) if x[0].startswith(str(jahr))]
+    monate, wochentage = [0] * 12, [0] * 7
+    for datum, n, wd in l:
+        monate[int(datum[5:7]) - 1] += n
+        wochentage[wd] += n
+    bester = max(l, key=lambda x: x[1])
+    # Private Repositories nie mit Namen nennen; das Profil selbst zählt nicht,
+    # dort schreibt vor allem der nächtliche Arbeitsablauf.
+    repos = [
+        (r["repository"]["name"], r["contributions"]["totalCount"],
+         (r["repository"]["primaryLanguage"] or {}).get("color") or t["schrift"])
+        for r in b["commitContributionsByRepository"]
+        if not r["repository"]["isPrivate"] and r["repository"]["name"] != BENUTZER
+    ]
+    oben = sorted(repos, key=lambda r: -r[1])[:5]
+    neu = sum(r["createdAt"].startswith(str(jahr)) for r in daten["repositories"]["nodes"])
+    namen = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    tag = datetime.date.fromisoformat(bester[0])
+    gesamt = b["contributionCalendar"]["totalContributions"]
+    fakten = [
+        ("Commits", f'{b["totalCommitContributions"] + b["restrictedContributionsCount"]:,}'),
+        ("New public repositories", str(neu)),
+        ("Best day", f"{tag.day} {tag:%B}, {bester[1]} contributions"),
+        ("Favourite weekday", namen[wochentage.index(max(wochentage))]),
+    ]
+
+    akzent, schrift, stark = t["akzent"], t["schrift"], t["stark"]
+    breite, hoehe = 860, 372
+    teile = [kopf(breite, hoehe, f"Git Wrapped {jahr}: {gesamt} contributions", t)]
+    teile.append(
+        "<style>.m{transform-box:fill-box;transform-origin:bottom;animation:auf .7s ease-out backwards}"
+        "@keyframes auf{from{transform:scaleY(0)}}"
+        "@media(prefers-reduced-motion:reduce){.m{animation:none}}</style>"
+    )
+
+    def text(x, y, inhalt, groesse=12.5, farbe=schrift, fett=400, anker="start"):
+        inhalt = inhalt.replace("&", "&amp;").replace("<", "&lt;")
+        teile.append(f'<text x="{x}" y="{y}" font-size="{groesse}" font-weight="{fett}" '
+                     f'text-anchor="{anker}" fill="{farbe}">{inhalt}</text>')
+
+    text(28, 38, f"Git Wrapped {jahr}", 16, akzent, 600)
+    text(28, 104, f"{gesamt:,}", 60, stark, 700)
+    text(28, 128, "contributions this year" if jahr == datetime.date.today().year else f"contributions in {jahr}", 13.5)
+    y = 58
+    for name, wert in fakten:
+        text(450, y, name)
+        text(832, y, wert, 12.5, stark, 600, "end")
+        y += 26
+
+    # Monate links: ein Balken je Monat, der stärkste in der Akzentfarbe.
+    text(28, 184, "By month", 13, stark, 600)
+    grund, hoch, schritt = 332, 112, 32
+    spitze = max(monate) or 1
+    for i, n in enumerate(monate):
+        h = max(2, hoch * n / spitze)
+        x = 28 + i * schritt
+        voll = 1 if n == spitze else .4
+        teile.append(f'<rect class="m" style="animation-delay:{i * .05:.2f}s" x="{x}" y="{grund - h:.1f}" '
+                     f'width="24" height="{h:.1f}" rx="3" fill="{akzent}" fill-opacity="{voll}"/>')
+        text(x + 12, grund + 17, "JFMAMJJASOND"[i], 11, anker="middle")
+        if n == spitze:
+            text(x + 12, round(grund - h - 6, 1), str(n), 11, stark, 600, "middle")
+
+    # Rechts die Repositories mit den meisten Commits.
+    text(450, 184, "Most commits", 13, stark, 600)
+    y = 214
+    for name, n, farbe in oben:
+        teile.append(f'<circle cx="455" cy="{y - 4}" r="5" fill="{farbe}"/>')
+        text(468, y, name)
+        w = 190 * n / oben[0][1]
+        teile.append(f'<rect x="600" y="{y - 9}" width="{w:.1f}" height="9" rx="3" fill="{akzent}" fill-opacity=".4"/>')
+        text(832, y, str(n), 12.5, stark, 600, "end")
+        y += 30
+    teile.append("</svg>")
+    open(pfad, "w").write("".join(teile))
+    return [("Gesamt", gesamt)] + fakten + [(n, c) for n, c, _ in oben]
+
+
 if __name__ == "__main__":
     daten = graphql(ABFRAGE, {"login": BENUTZER})["user"]
+    jahr = wrapped_jahr(datetime.date.today())
+    rueckblick = graphql(WRAPPED_ABFRAGE, {
+        "login": BENUTZER, "von": f"{jahr}-01-01T00:00:00Z", "bis": f"{jahr}-12-31T23:59:59Z",
+    })["user"]
     for name, t in THEMEN.items():
         zeilen = statistik_karte(daten, f"karten/statistik-{name}.svg", t)
         sprachen = sprachen_karte(daten, f"karten/sprachen-{name}.svg", t)
         serien = serien_karte(daten, f"karten/serien-{name}.svg", t)
         spruch = terminal_karte(f"karten/terminal-{name}.svg", t, datetime.date.today())
         tnt_karte(f"karten/tnt-{name}.svg", t)
+        wrapped = wrapped_karte(rueckblick, jahr, f"karten/wrapped-{name}.svg", t)
     print("Statistik:", ", ".join(f"{n} {w}" for n, w in zeilen))
     print("Sprachen:", ", ".join(n for n, _ in sprachen))
     print("Spruch:", spruch)
     print("Serien:", ", ".join(f"{n} {w}" for n, w in serien))
+    print(f"Wrapped {jahr}:", ", ".join(f"{n} {w}" for n, w in wrapped))
