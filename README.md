@@ -38,10 +38,10 @@ server and workshops for anyone who wants to get started. My photos are at
 | [Nexora](https://github.com/Dschonas04/Nexora) | Wiki with backlinks, knowledge graph, templates and Mermaid diagrams; [live demo](https://nexora.jonasgroll.de) | Go, React, PostgreSQL | [v3.7.1](https://github.com/Dschonas04/Nexora/releases/latest) |
 | [Planr](https://github.com/Dschonas04/planr) | Plan floor plans and whole houses to scale, with a 3D view and DXF, SVG and PNG export | Go, React, three.js | [v2.1.0](https://github.com/Dschonas04/planr/releases/latest) |
 | [Blankr](https://github.com/Dschonas04/blankr) | Shared whiteboard with live cursors and two share links: draw or watch | Go, React, WebSocket | [v1.1.0](https://github.com/Dschonas04/blankr/releases/latest) |
-| [Foodr](https://github.com/Dschonas04/foodr) | Meal planner: weekly plan from a local language model, shopping list, nutrition data from BLS 4.0 | Go, PostgreSQL, Ollama | [v1.0.0](https://github.com/Dschonas04/foodr/releases/latest) |
+| [Foodr](https://github.com/Dschonas04/foodr) | Meal planner: weekly plan from a local language model, shopping list, nutrition data from BLS 4.0 | Go, PostgreSQL, llama.cpp | [v1.0.0](https://github.com/Dschonas04/foodr/releases/latest) |
 | [Captr](https://github.com/Dschonas04/captr) | Develop photos in the browser, similar to Lightroom: RAW, JPEG, HEIC, non-destructive | Go, React, WebGL2 | [v1.0.0](https://github.com/Dschonas04/captr/releases/latest) |
 | [Photr](https://github.com/Dschonas04/photr) | Create, design and share photo collections | Go, React, PostgreSQL | [v1.0.0](https://github.com/Dschonas04/photr/releases/latest) |
-| [Meetr](https://github.com/Dschonas04/meetr) | Video calls in the browser on your own server, guests need no account | Go, WebRTC | in progress |
+| [Meetr](https://github.com/Dschonas04/meetr) | Video calls in the browser on your own server, guests need no account | Go, WebRTC | [v0.1.0](https://github.com/Dschonas04/meetr/releases/latest) |
 
 ## Tools
 
@@ -49,19 +49,28 @@ server and workshops for anyone who wants to get started. My photos are at
 
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
-| [Bondr](https://github.com/Dschonas04/bondr) | Use every internet connection at once: Ethernet, Wi-Fi, mobile data; per-connection data usage | Go; Windows, macOS, Linux, Android | [v3.3.1](https://github.com/Dschonas04/bondr/releases/latest) |
+| [Bondr](https://github.com/Dschonas04/bondr) | Use every internet connection at once: Ethernet, Wi-Fi, mobile data; data usage per connection, hotspot manager for Android | Go; Windows, macOS, Linux, Android | [v3.3.1](https://github.com/Dschonas04/bondr/releases/latest) |
 | [Sendr](https://github.com/Dschonas04/sendr) | Send files across the local network, no cloud, with TLS and resume after interruptions | Go; Windows, macOS, Linux | [v1.1.1](https://github.com/Dschonas04/sendr/releases/latest) |
-| [Spotr](https://github.com/Dschonas04/spotr) | Turn an Android phone into a reliable hotspot: always on, schedules, off when at home | Kotlin, Android | in progress |
+| [Loadr](https://github.com/Dschonas04/loadr) | Download video and audio with yt-dlp: queue and web interface | Go | [v1.5.0](https://github.com/Dschonas04/loadr/releases/latest) |
 
 **Servers and teams**
 
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
-| [Boardr](https://github.com/Dschonas04/boardr) | Homelab start page: services as tiles with status and widgets | Go | in progress |
-| [Trailr](https://github.com/Dschonas04/trailr) | Audit log of who does what on Linux systems, with a hash chain against tampering | Go | in progress |
-| [Forgr](https://github.com/Dschonas04/forgr) | Self-hosted Git with merge requests, issues and CI status | Go | in progress |
-| [Ticketr](https://github.com/Dschonas04/ticketr) | Ticket system with email intake, queues and deadlines | Go, PostgreSQL | in progress |
-| [Pagr](https://github.com/Dschonas04/pagr) | Content management for small websites: write, schedule, publish | Go | in progress |
+| [Boardr](https://github.com/Dschonas04/boardr) | Homelab start page: services as tiles with status and widgets | Go | [v0.1.0](https://github.com/Dschonas04/boardr/releases/latest) |
+| [Trailr](https://github.com/Dschonas04/trailr) | Audit log of who does what on Linux systems, with a hash chain against tampering | Go | [v0.1.0](https://github.com/Dschonas04/trailr/releases/latest) |
+| [Forgr](https://github.com/Dschonas04/forgr) | Self-hosted Git with merge requests, issues and CI status | Go | [v0.1.0](https://github.com/Dschonas04/forgr/releases/latest) |
+| [Ticketr](https://github.com/Dschonas04/ticketr) | Ticket system with email intake, queues and deadlines | Go, PostgreSQL | [v0.1.0](https://github.com/Dschonas04/ticketr/releases/latest) |
+| [Pagr](https://github.com/Dschonas04/pagr) | Content management for small websites: write, schedule, publish | Go | [v0.1.0](https://github.com/Dschonas04/pagr/releases/latest) |
+| [Storr](https://github.com/Dschonas04/storr) | Small S3-compatible object storage in a single static binary | Rust | [v2.1.2](https://github.com/Dschonas04/storr/releases/latest) |
+| [Baukasten](https://github.com/Dschonas04/baukasten) | Shared building blocks for these apps: sign-in, look, CI | Go, Rust, Kotlin | [v0.8.0](https://github.com/Dschonas04/baukasten/releases/latest) |
+
+**Local AI**
+
+| Project | What it does | Stack | Status |
+| --- | --- | --- | --- |
+| [Spreadr](https://github.com/Dschonas04/spreadr) | Pool the GPUs on your network for llama.cpp | Rust, Go; Windows, macOS, Linux | [v2.4.1](https://github.com/Dschonas04/spreadr/releases/latest) |
+| [Browsr](https://github.com/Dschonas04/browsr) | A browser for your AI agent: Chromium with Playwright MCP, watch it live | JavaScript, Docker | [v1.2.1](https://github.com/Dschonas04/browsr/releases/latest) |
 
 ## Minecraft
 
@@ -103,12 +112,12 @@ solution works.
 
 | Area | What I work with |
 | --- | --- |
-| Backend | Go, REST and WebSocket, PostgreSQL, SQLite |
+| Backend | Go, Rust, REST and WebSocket, PostgreSQL, SQLite |
 | Frontend | React, TypeScript, Vite, WebGL2, three.js |
 | Mobile and desktop | Kotlin for Android, desktop apps for Windows, macOS and Linux |
 | Minecraft | Java, Fabric, Mixin, data packs |
 | Operations | Docker, Kubernetes (k3s), Ansible, Terraform and OpenTofu, GitHub Actions |
-| Homelab | Proxmox, Prometheus, Grafana, Pi-hole, Home Assistant, Ollama for local language models |
+| Homelab | Proxmox, Prometheus, Grafana, Pi-hole, Home Assistant, llama.cpp for local language models |
 
 ---
 
@@ -154,7 +163,7 @@ solution works.
   <sub>
     Redrawn every night by <a href="karten.py">karten.py</a> and
     <a href="https://github.com/Platane/snk">Platane/snk</a> in this repository,
-    no third-party service. The quote in the terminal changes daily. Commits and streaks include private contributions; repositories
+    no third-party service. Version numbers in the tables are updated along with them. The quote in the terminal changes daily. Commits and streaks include private contributions; repositories
     and languages count public ones only.
   </sub>
 </p>

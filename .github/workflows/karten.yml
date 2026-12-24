@@ -13,7 +13,7 @@ on:
     - cron: '17 3 * * *'
   push:
     branches: [main]
-    paths: ['karten.py', '.github/workflows/karten.yml']
+    paths: ['karten.py', 'README.md', '.github/workflows/karten.yml']
   workflow_dispatch:
 
 permissions:
@@ -51,9 +51,9 @@ jobs:
 
       - name: Einchecken, wenn sich etwas geändert hat
         run: |
-          git add karten
-          if git diff --cached --quiet -- karten; then
-            echo "Karten unverändert"
+          git add karten README.md
+          if git diff --cached --quiet; then
+            echo "Nichts geändert"
             exit 0
           fi
           git config user.name Dschonas04

@@ -15,6 +15,7 @@ Untergründen gerade noch geht, ist auf keinem gut. Das README wählt per
 import datetime
 import json
 import os
+import re
 import urllib.request
 
 BENUTZER = os.environ.get("BENUTZER", "Dschonas04")
@@ -69,6 +70,33 @@ def graphql(abfrage, variablen):
     if "errors" in antwort:
         raise SystemExit(antwort["errors"])
     return antwort["data"]
+
+
+def versionen(pfad):
+    """Setzt im README die Versionen, die auf releases/latest verweisen."""
+    text = open(pfad).read()
+    muster = re.compile(r"\[v[^\]]*\]\(https://github\.com/" + re.escape(BENUTZER) + r"/([\w.-]+)/releases/latest\)")
+    repos = sorted({m.group(1) for m in muster.finditer(text)})
+    felder = " ".join(
+        f"r{i}: repository(owner: $login, name: {json.dumps(r)}) {{ latestRelease {{ tagName }} }}"
+        for i, r in enumerate(repos))
+    if not repos:
+        return []
+    daten = graphql("query($login: String!) { " + felder + " }", {"login": BENUTZER})
+    neu = {}
+    for i, r in enumerate(repos):
+        # Der Zusatz hinter + nennt nur die Minecraft-Version.
+        if daten[f"r{i}"] and daten[f"r{i}"]["latestRelease"]:
+            neu[r] = daten[f"r{i}"]["latestRelease"]["tagName"].split("+")[0]
+
+    def ersetzen(m):
+        r = m.group(1)
+        return f"[{neu[r]}](https://github.com/{BENUTZER}/{r}/releases/latest)" if r in neu else m.group(0)
+
+    ergebnis = muster.sub(ersetzen, text)
+    if ergebnis != text:
+        open(pfad, "w").write(ergebnis)
+    return sorted(neu.items())
 
 
 def zahl(n):
@@ -480,6 +508,7 @@ if __name__ == "__main__":
         spruch = terminal_karte(f"karten/terminal-{name}.svg", t, datetime.date.today())
         tnt_karte(f"karten/tnt-{name}.svg", t)
         wrapped = wrapped_karte(rueckblick, jahr, f"karten/wrapped-{name}.svg", t)
+    print("Versionen:", ", ".join(f"{r} {v}" for r, v in versionen("README.md")))
     print("Statistik:", ", ".join(f"{n} {w}" for n, w in zeilen))
     print("Sprachen:", ", ".join(n for n, _ in sprachen))
     print("Spruch:", spruch)
