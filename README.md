@@ -35,12 +35,12 @@ server and workshops for anyone who wants to get started. My photos are at
 
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
-| [Nexora](https://github.com/Dschonas04/Nexora) | Wiki with backlinks, knowledge graph, templates and Mermaid diagrams; [live demo](https://nexora.jonasgroll.de) | Go, React, PostgreSQL | [v3.7.1](https://github.com/Dschonas04/Nexora/releases/latest) |
+| [Nexora](https://github.com/Dschonas04/Nexora) | Wiki with backlinks, knowledge graph, templates and Mermaid diagrams; [live demo](https://nexora.jonasgroll.de) | Go, React, PostgreSQL | [v3.12.0](https://github.com/Dschonas04/Nexora/releases/latest) |
 | [Planr](https://github.com/Dschonas04/planr) | Plan floor plans and whole houses to scale, with a 3D view and DXF, SVG and PNG export | Go, React, three.js | [v2.1.0](https://github.com/Dschonas04/planr/releases/latest) |
-| [Blankr](https://github.com/Dschonas04/blankr) | Shared whiteboard with live cursors and two share links: draw or watch | Go, React, WebSocket | [v1.1.0](https://github.com/Dschonas04/blankr/releases/latest) |
+| [Blankr](https://github.com/Dschonas04/blankr) | Shared whiteboard with live cursors and two share links: draw or watch | Go, React, WebSocket | [v1.1.1](https://github.com/Dschonas04/blankr/releases/latest) |
 | [Foodr](https://github.com/Dschonas04/foodr) | Meal planner: weekly plan from a local language model, shopping list, nutrition data from BLS 4.0 | Go, PostgreSQL, llama.cpp | [v1.0.0](https://github.com/Dschonas04/foodr/releases/latest) |
-| [Captr](https://github.com/Dschonas04/captr) | Develop photos in the browser, similar to Lightroom: RAW, JPEG, HEIC, non-destructive | Go, React, WebGL2 | [v1.0.0](https://github.com/Dschonas04/captr/releases/latest) |
-| [Photr](https://github.com/Dschonas04/photr) | Create, design and share photo collections | Go, React, PostgreSQL | [v1.0.0](https://github.com/Dschonas04/photr/releases/latest) |
+| [Captr](https://github.com/Dschonas04/captr) | Develop photos in the browser, similar to Lightroom: RAW, JPEG, HEIC, non-destructive | Go, React, WebGL2 | [v1.1.0](https://github.com/Dschonas04/captr/releases/latest) |
+| [Photr](https://github.com/Dschonas04/photr) | Create, design and share photo collections | Go, React, PostgreSQL | [v2.3.0](https://github.com/Dschonas04/photr/releases/latest) |
 | [Meetr](https://github.com/Dschonas04/meetr) | Video calls in the browser on your own server, guests need no account | Go, WebRTC | [v0.1.0](https://github.com/Dschonas04/meetr/releases/latest) |
 
 ## Tools
@@ -49,8 +49,8 @@ server and workshops for anyone who wants to get started. My photos are at
 
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
-| [Bondr](https://github.com/Dschonas04/bondr) | Use every internet connection at once: Ethernet, Wi-Fi, mobile data; data usage per connection, hotspot manager for Android | Go; Windows, macOS, Linux, Android | [v3.3.1](https://github.com/Dschonas04/bondr/releases/latest) |
-| [Sendr](https://github.com/Dschonas04/sendr) | Send files across the local network, no cloud, with TLS and resume after interruptions | Go; Windows, macOS, Linux | [v1.1.1](https://github.com/Dschonas04/sendr/releases/latest) |
+| [Bondr](https://github.com/Dschonas04/bondr) | Use every internet connection at once: Ethernet, Wi-Fi, mobile data; data usage per connection, hotspot manager for Android | Go; Windows, macOS, Linux, Android | [v3.6.0](https://github.com/Dschonas04/bondr/releases/latest) |
+| [Sendr](https://github.com/Dschonas04/sendr) | Send files across the local network, no cloud, with TLS and resume after interruptions | Go; Windows, macOS, Linux | [v1.3.1](https://github.com/Dschonas04/sendr/releases/latest) |
 | [Loadr](https://github.com/Dschonas04/loadr) | Download video and audio with yt-dlp: queue and web interface | Go | [v1.5.0](https://github.com/Dschonas04/loadr/releases/latest) |
 
 **Servers and teams**
@@ -85,8 +85,8 @@ Mods for Minecraft Java on Fabric, made for our own server.
 
 | Project | What it does | Status |
 | --- | --- | --- |
-| [TNT Arsenal](https://github.com/Dschonas04/TNT-Arsenal) | 64 kinds of TNT with their own textures, from drill charges to a nuke | [v1.8.1](https://github.com/Dschonas04/TNT-Arsenal/releases/latest) |
-| [Fishr](https://github.com/Dschonas04/fishr) | Fishing with a real fight, 64 fish species, bait and boss fish | [v1.0.0](https://github.com/Dschonas04/fishr/releases/latest) |
+| [TNT Arsenal](https://github.com/Dschonas04/TNT-Arsenal) | 64 kinds of TNT with their own textures, from drill charges to a nuke | [v1.9.0](https://github.com/Dschonas04/TNT-Arsenal/releases/latest) |
+| [Fishr](https://github.com/Dschonas04/fishr) | Fishing with a real fight, 64 fish species, bait and boss fish | [v1.1.0](https://github.com/Dschonas04/fishr/releases/latest) |
 | [Managr](https://github.com/Dschonas04/managr) | Server mod for loot, spawn protection and administration, plus data packs and scripts | [v3.1.0](https://github.com/Dschonas04/managr/releases/latest) |
 
 ## Learning: workshops
