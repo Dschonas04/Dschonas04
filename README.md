@@ -36,7 +36,7 @@ server and workshops for anyone who wants to get started. My photos are at
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
 | [Nexora](https://github.com/Dschonas04/Nexora) | Wiki with backlinks, knowledge graph, templates and Mermaid diagrams; [live demo](https://nexora.jonasgroll.de) | Go, React, PostgreSQL | [v3.12.0](https://github.com/Dschonas04/Nexora/releases/latest) |
-| [Mailr](https://github.com/Dschonas04/mailr) | Mail client for several IMAP mailboxes with its own search engine and access for AI assistants | Go, SQLite; Web, Windows, macOS | [v0.3.1](https://github.com/Dschonas04/mailr/releases/latest) |
+| [Mailr](https://github.com/Dschonas04/mailr) | Mail client for several IMAP mailboxes with its own search engine and access for AI assistants | Go, SQLite; Web, Windows, macOS | [v0.3.7](https://github.com/Dschonas04/mailr/releases/latest) |
 | [Planr](https://github.com/Dschonas04/planr) | Plan floor plans and whole houses to scale, with a 3D view and DXF, SVG and PNG export | Go, React, three.js | [v2.1.0](https://github.com/Dschonas04/planr/releases/latest) |
 | [Blankr](https://github.com/Dschonas04/blankr) | Shared whiteboard with live cursors and two share links: draw or watch | Go, React, WebSocket | [v1.1.1](https://github.com/Dschonas04/blankr/releases/latest) |
 | [Foodr](https://github.com/Dschonas04/foodr) | Meal planner: weekly plan from a local language model, shopping list, nutrition data from BLS 4.0 | Go, PostgreSQL, llama.cpp | [v1.0.0](https://github.com/Dschonas04/foodr/releases/latest) |
@@ -52,7 +52,7 @@ server and workshops for anyone who wants to get started. My photos are at
 | --- | --- | --- | --- |
 | [Bondr](https://github.com/Dschonas04/bondr) | Use every internet connection at once: Ethernet, Wi-Fi, mobile data; data usage per connection, hotspot manager for Android | Go; Windows, macOS, Linux, Android | [v3.6.0](https://github.com/Dschonas04/bondr/releases/latest) |
 | [Sendr](https://github.com/Dschonas04/sendr) | Send files across the local network, no cloud, with TLS and resume after interruptions | Go; Windows, macOS, Linux | [v1.3.1](https://github.com/Dschonas04/sendr/releases/latest) |
-| [Loadr](https://github.com/Dschonas04/loadr) | Download video and audio with yt-dlp: queue and web interface | Go | [v1.5.0](https://github.com/Dschonas04/loadr/releases/latest) |
+| [Loadr](https://github.com/Dschonas04/loadr) | Download video and audio with yt-dlp: queue and web interface | Go | [v1.5.1](https://github.com/Dschonas04/loadr/releases/latest) |
 
 **Servers and teams**
 
@@ -70,7 +70,7 @@ server and workshops for anyone who wants to get started. My photos are at
 
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
-| [Spreadr](https://github.com/Dschonas04/spreadr) | Pool the GPUs on your network for llama.cpp | Rust, Go; Windows, macOS, Linux | [v2.4.1](https://github.com/Dschonas04/spreadr/releases/latest) |
+| [Spreadr](https://github.com/Dschonas04/spreadr) | Pool the GPUs on your network for llama.cpp | Rust, Go; Windows, macOS, Linux | [v2.4.2](https://github.com/Dschonas04/spreadr/releases/latest) |
 | [Browsr](https://github.com/Dschonas04/browsr) | A browser for your AI agent: Chromium with Playwright MCP, watch it live | JavaScript, Docker | [v1.2.1](https://github.com/Dschonas04/browsr/releases/latest) |
 
 ## Minecraft
