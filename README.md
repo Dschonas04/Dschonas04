@@ -36,7 +36,7 @@ server and workshops for anyone who wants to get started. My photos are at
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
 | [Nexora](https://github.com/Dschonas04/Nexora) | Wiki with backlinks, knowledge graph, templates and Mermaid diagrams; [live demo](https://nexora.jonasgroll.de) | Go, React, PostgreSQL | [v3.12.0](https://github.com/Dschonas04/Nexora/releases/latest) |
-| [Mailr](https://github.com/Dschonas04/mailr) | Mail client for several IMAP mailboxes with its own search engine and access for AI assistants | Go, SQLite; Web, Windows, macOS | [v0.4.0](https://github.com/Dschonas04/mailr/releases/latest) |
+| [Mailr](https://github.com/Dschonas04/mailr) | Mail client for several IMAP mailboxes with its own search engine and access for AI assistants | Go, SQLite; Web, Windows, macOS | [v0.4.1](https://github.com/Dschonas04/mailr/releases/latest) |
 | [Planr](https://github.com/Dschonas04/planr) | Plan floor plans and whole houses to scale, with a 3D view and DXF, SVG and PNG export | Go, React, three.js | [v2.1.0](https://github.com/Dschonas04/planr/releases/latest) |
 | [Blankr](https://github.com/Dschonas04/blankr) | Shared whiteboard with live cursors and two share links: draw or watch | Go, React, WebSocket | [v1.1.1](https://github.com/Dschonas04/blankr/releases/latest) |
 | [Foodr](https://github.com/Dschonas04/foodr) | Meal planner: weekly plan from a local language model, shopping list, nutrition data from BLS 4.0 | Go, PostgreSQL, llama.cpp | [v1.0.0](https://github.com/Dschonas04/foodr/releases/latest) |
@@ -63,7 +63,7 @@ server and workshops for anyone who wants to get started. My photos are at
 | [Forgr](https://github.com/Dschonas04/forgr) | Self-hosted Git with merge requests, issues and CI status | Go | [v0.1.0](https://github.com/Dschonas04/forgr/releases/latest) |
 | [Ticketr](https://github.com/Dschonas04/ticketr) | Ticket system with email intake, queues and deadlines | Go, PostgreSQL | [v0.1.0](https://github.com/Dschonas04/ticketr/releases/latest) |
 | [Pagr](https://github.com/Dschonas04/pagr) | Content management for small websites: write, schedule, publish | Go | [v0.1.0](https://github.com/Dschonas04/pagr/releases/latest) |
-| [Storr](https://github.com/Dschonas04/storr) | Small S3-compatible object storage in a single static binary | Rust | [v2.1.2](https://github.com/Dschonas04/storr/releases/latest) |
+| [Storr](https://github.com/Dschonas04/storr) | Small S3-compatible object storage in a single static binary | Rust | [v2.1.3](https://github.com/Dschonas04/storr/releases/latest) |
 | [Baukasten](https://github.com/Dschonas04/baukasten) | Shared building blocks for these apps: sign-in, look, CI | Go, Rust, Kotlin | [v0.8.0](https://github.com/Dschonas04/baukasten/releases/latest) |
 
 **Local AI**
@@ -71,7 +71,7 @@ server and workshops for anyone who wants to get started. My photos are at
 | Project | What it does | Stack | Status |
 | --- | --- | --- | --- |
 | [Spreadr](https://github.com/Dschonas04/spreadr) | Pool the GPUs on your network for llama.cpp | Rust, Go; Windows, macOS, Linux | [v2.4.3](https://github.com/Dschonas04/spreadr/releases/latest) |
-| [Browsr](https://github.com/Dschonas04/browsr) | A browser for your AI agent: Chromium with Playwright MCP, watch it live | JavaScript, Docker | [v1.2.1](https://github.com/Dschonas04/browsr/releases/latest) |
+| [Browsr](https://github.com/Dschonas04/browsr) | A browser for your AI agent: Chromium with Playwright MCP, watch it live | JavaScript, Docker | [v1.2.2](https://github.com/Dschonas04/browsr/releases/latest) |
 
 ## Minecraft
 
